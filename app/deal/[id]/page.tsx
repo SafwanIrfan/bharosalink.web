@@ -28,6 +28,7 @@ import {
   SAMPLE_RECEIPT_IMAGE,
 } from '@/lib/presets';
 import { DEMO_DEAL_ID } from '@/lib/seed';
+import { Navbar } from '@/components/Navbar';
 import {
   confirmDelivery,
   getDealById,
@@ -148,7 +149,7 @@ function formatTime(iso: string): string {
 function DealPageSkeleton() {
   return (
     <div className="min-h-screen bg-[#0E0F0E] text-[#F3F5F3]">
-      <div className="border-b border-white/[0.08] bg-[#0E0F0E] h-16" />
+      <Navbar maxWidthClass="max-w-3xl" />
       <div className="mx-auto max-w-2xl px-4 py-8 space-y-5">
         <div className="h-20 rounded-2xl border border-white/[0.08] bg-[#151715] animate-pulse" />
         <div className="h-64 rounded-2xl border border-white/[0.08] bg-[#151715] animate-pulse" />
@@ -405,8 +406,9 @@ function LiveDealContent() {
   if (!deal) {
     return (
       <div className="min-h-screen flex flex-col bg-[#0E0F0E] text-[#F3F5F3]">
-        <header className="border-b border-white/[0.08] bg-[#0E0F0E]/85 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4 sm:px-6">
+        <Navbar
+          maxWidthClass="max-w-2xl"
+          rightSlot={
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8F9890] hover:text-[#F3F5F3]"
@@ -414,17 +416,8 @@ function LiveDealContent() {
               <ArrowLeft className="h-4 w-4" />
               <span>Back to home</span>
             </Link>
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[#F3F5F3]"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.1] bg-[#151715]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#8FAE8E]" />
-              </span>
-              <span className="font-display">BharosaLink</span>
-            </Link>
-          </div>
-        </header>
+          }
+        />
 
         <main className="flex flex-1 items-center justify-center px-4 py-12">
           <motion.div
@@ -554,24 +547,10 @@ function LiveDealContent() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#0E0F0E] text-[#F3F5F3]">
-      {/* Pinned Top Demo Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0E0F0E]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:h-16 sm:flex-nowrap sm:px-6 sm:py-0">
-          {/* Left: Brand / Home */}
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-[#F3F5F3]"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.1] bg-[#151715]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#8FAE8E]" />
-            </span>
-            <span className="font-display">BharosaLink</span>
-            <span className="hidden md:inline-block rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-normal text-[#8F9890]">
-              Protected Link Demo • Role Switcher
-            </span>
-          </Link>
-
-          {/* Center: Glassmorphic Role Switcher Segmented Pill */}
+      <Navbar
+        maxWidthClass="max-w-3xl"
+        brandBadge="Protected Link Demo • Role Switcher"
+        centerSlot={
           <div
             role="tablist"
             aria-label="Demo Role Switcher"
@@ -606,9 +585,9 @@ function LiveDealContent() {
               );
             })}
           </div>
-
-          {/* Right: Guided Tour, Copy Link & Reset Demo */}
-          <div className="flex shrink-0 items-center gap-1.5">
+        }
+        rightSlot={
+          <>
             <button
               type="button"
               onClick={handleOpenTour}
@@ -656,9 +635,9 @@ function LiveDealContent() {
               <span className="sm:hidden">Reset</span>
               <span className="hidden sm:inline">Reset Demo</span>
             </button>
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       {/* Main Content */}
       <main className="relative mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 py-6 sm:px-6 sm:py-8">

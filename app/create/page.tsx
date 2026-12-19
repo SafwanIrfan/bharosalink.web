@@ -10,8 +10,8 @@ import {
   Copy,
   ImageIcon,
   Lock,
-  ShieldCheck,
 } from 'lucide-react';
+import { Navbar } from '@/components/Navbar';
 import { DELIVERY_WINDOWS, PRESET_ITEM_PHOTOS } from '@/lib/presets';
 import { createDeal } from '@/lib/storage';
 import {
@@ -118,9 +118,9 @@ export default function CreateDealPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#0E0F0E] text-[#F3F5F3]">
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0E0F0E]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4 sm:px-6">
+      <Navbar
+        maxWidthClass="max-w-2xl"
+        rightSlot={
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8F9890] transition-colors hover:text-[#F3F5F3]"
@@ -128,18 +128,8 @@ export default function CreateDealPage() {
             <ArrowLeft className="h-4 w-4" />
             <span>Back to home</span>
           </Link>
-
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[#F3F5F3]"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.1] bg-[#151715]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#8FAE8E]" />
-            </span>
-            <span className="font-display">BharosaLink</span>
-          </Link>
-        </div>
-      </header>
+        }
+      />
 
       {/* Main Centered Card */}
       <main className="relative flex-1 px-4 py-8 sm:px-6 sm:py-12">
